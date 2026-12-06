@@ -1769,3 +1769,29 @@ krCenteredCopy.textContent=`
 @media(max-width:759px){#result-dialog .kr-centered-title{padding:12px 0;}#result-dialog .kr-reading-copy{padding:10px 0;}}
 `;
 document.head.append(krCenteredCopy);
+
+// Compact scan details; preserve all existing result-dialog styles and logic.
+const krCompactScanDetails = document.createElement('style');
+krCompactScanDetails.textContent = `
+.readouts .signal-info { display:none !important; }
+.readouts .run.show-scan-details .run-details {
+  height:auto; min-height:0; max-height:min(55dvh, 420px);
+  padding:.65em .8em; box-sizing:border-box;
+  overflow:auto; overscroll-behavior:contain;
+}
+.readouts .run.show-scan-details .run-details-scroll {
+  position:static; inset:auto; height:auto; min-height:0;
+  overflow:visible; scrollbar-gutter:auto;
+}
+.readouts .run.show-scan-details .run-details-scroll > :not([hidden]) {
+  width:100%; max-width:none; box-sizing:border-box; margin:0 0 .55em;
+}
+.readouts .run.show-scan-details .run-details-scroll > :not([hidden]):last-of-type { margin-bottom:0; }
+.readouts .run.show-scan-details .recipe { padding:.25em 0; }
+`;
+document.head.append(krCompactScanDetails);
+// Preserve required credits without the removed explanatory disclosure.
+if (assetCredits && creditHost && creditHost.contains(assetCredits)) {
+  runDetails.append(assetCredits);
+  assetCredits.style.cssText = 'font-size:.65em;color:#888;margin:.25em 0 0;';
+}

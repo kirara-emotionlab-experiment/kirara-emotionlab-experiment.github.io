@@ -1790,8 +1790,5 @@ krCompactScanDetails.textContent = `
 .readouts .run.show-scan-details .recipe { padding:.25em 0; }
 `;
 document.head.append(krCompactScanDetails);
-// Preserve required credits without the removed explanatory disclosure.
-if (assetCredits && creditHost && creditHost.contains(assetCredits)) {
-  runDetails.append(assetCredits);
-  assetCredits.style.cssText = 'font-size:.65em;color:#888;margin:.25em 0 0;';
-}
+// Keep attribution in a separate file, not in the scan details popup.
+if (assetCredits) assetCredits.remove();

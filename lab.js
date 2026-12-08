@@ -1609,7 +1609,7 @@ document.addEventListener("keydown",resumeWithInteraction,{capture:true});
 const mastCopy=document.querySelector(".masthead .mast-copy");
 if(mastCopy&&!mastCopy.querySelector(".lab-back")){
   const back=document.createElement("a");back.className="lab-back";
-  back.href="https://charming-conkies-a0a86c.netlify.app/";
+  back.href="https://kirara-emotionlab.github.io/";
   back.textContent="\u2190";back.setAttribute("aria-label","Back to the institute / 연구소로 돌아가기");
   mastCopy.prepend(back);
 }
